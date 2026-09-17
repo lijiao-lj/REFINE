@@ -1,0 +1,678 @@
+{
+  "primary": {
+    "lambda_boundary": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.25,
+        0.5,
+        "base",
+        1.0,
+        1.4
+      ],
+      "label": "Boundary loss weight"
+    },
+    "lambda_rank": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.25,
+        0.5,
+        "base",
+        1.5,
+        2.0
+      ],
+      "label": "Rank loss weight"
+    },
+    "stage_b_backbone_lr_ratio": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "label": "Stage-B backbone LR ratio"
+    },
+    "entity_hg_modulation_scale": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Entity HG modulation scale"
+    },
+    "temporal_hg_topk": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        3,
+        5,
+        "base",
+        9,
+        11
+      ],
+      "label": "Temporal HG top-k"
+    },
+    "channel_lag_spectral_mix": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        0.25,
+        0.5,
+        "base",
+        1.0
+      ],
+      "label": "Channel lag/spectral mix"
+    }
+  },
+  "ranking": {
+    "rank_margin": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.05,
+        0.1,
+        "base",
+        0.3,
+        0.4
+      ],
+      "label": "Rank margin"
+    },
+    "rank_temperature": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.08,
+        0.12,
+        "base",
+        0.3,
+        0.45
+      ],
+      "label": "Rank temperature"
+    },
+    "hard_rank_fraction": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.05,
+        0.1,
+        "base",
+        0.4,
+        0.8
+      ],
+      "label": "Hard rank fraction"
+    }
+  },
+  "optimization": {
+    "stage_b_hg_adapter_lr_ratio": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Stage-B HG-adapter LR ratio"
+    }
+  },
+  "hypergraph": {
+    "temporal_kernel_temperature": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.15,
+        0.25,
+        "base",
+        0.5,
+        0.75
+      ],
+      "label": "Temporal kernel temperature"
+    },
+    "channel_hg_topk_cap": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        2,
+        4,
+        "base",
+        8,
+        10
+      ],
+      "label": "Channel HG top-k cap"
+    },
+    "channel_lag_max": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        4,
+        8,
+        "base",
+        16,
+        24
+      ],
+      "label": "Channel lag max"
+    },
+    "channel_lag_integral_power": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.5,
+        0.8,
+        "base",
+        1.75,
+        2.5
+      ],
+      "label": "Channel lag integral power"
+    }
+  },
+  "bandit": {
+    "bandit_ucb_alpha": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        0.3,
+        "base",
+        0.9,
+        1.2
+      ],
+      "label": "Bandit UCB alpha"
+    },
+    "bandit_target_gap": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "label": "Bandit target gap"
+    },
+    "bandit_temperature": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Bandit sampling temperature"
+    },
+    "bandit_epsilon": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        0.04,
+        "base",
+        0.16,
+        0.24
+      ],
+      "label": "Bandit epsilon exploration"
+    },
+    "bandit_warmup_samples": {
+      "run_mode": "stage_b",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.0,
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ],
+      "label": "Bandit warm-up samples (low-priority mechanism check)"
+    }
+  },
+  "operators": {
+    "operator_support_lengths": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        [
+          2,
+          4,
+          8,
+          16
+        ],
+        [
+          4,
+          8,
+          16,
+          32
+        ],
+        [
+          8,
+          16,
+          32,
+          48
+        ],
+        [
+          8,
+          24,
+          40,
+          64
+        ]
+      ],
+      "label": "Synthetic operator support lengths"
+    },
+    "operator_channel_fraction": {
+      "run_mode": "stage_b",
+      "value_mode": "multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Synthetic operator channel fraction"
+    },
+    "operator_lag_max": {
+      "run_mode": "stage_b",
+      "value_mode": "absolute",
+      "values": [
+        4,
+        8,
+        "base",
+        16,
+        24
+      ],
+      "label": "Synthetic temporal operator max lag"
+    }
+  },
+  "structure": {
+    "backbone_dropout": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        "base",
+        0.04,
+        0.08,
+        0.12
+      ],
+      "label": "Backbone dropout"
+    },
+    "revin_strength": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        0.05,
+        "base",
+        0.15,
+        0.2
+      ],
+      "label": "RevIN strength"
+    },
+    "latent_dim": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        48,
+        64,
+        "base",
+        128,
+        160
+      ],
+      "label": "Latent dimension"
+    },
+    "causal_predictor_hidden": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        32,
+        48,
+        "base",
+        96,
+        128
+      ],
+      "label": "Causal predictor hidden size"
+    }
+  },
+  "schedule": {
+    "stage_a_fraction": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.45,
+        0.55,
+        "base",
+        0.7,
+        0.8
+      ],
+      "label": "Stage-A training fraction"
+    },
+    "epochs": {
+      "run_mode": "full",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.4
+      ],
+      "label": "Total training epochs (compute sensitivity)"
+    },
+    "stage_a_steps_per_epoch": {
+      "run_mode": "full",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "label": "Stage-A steps per epoch (compute sensitivity)"
+    },
+    "stage_b_steps_per_epoch": {
+      "run_mode": "full",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "label": "Stage-B steps per epoch (compute sensitivity)"
+    }
+  },
+  "robustness": {
+    "window_size": {
+      "run_mode": "full",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "label": "Model/data window size"
+    },
+    "temporal_hg_scales": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        [
+          2,
+          4,
+          8,
+          12
+        ],
+        [
+          3,
+          5,
+          9,
+          15
+        ],
+        [
+          4,
+          7,
+          12,
+          20
+        ],
+        [
+          5,
+          9,
+          15,
+          25
+        ]
+      ],
+      "label": "Temporal HG multi-scale coordinates"
+    },
+    "anchor_max_batches": {
+      "run_mode": "full",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "TRAIN-normal RevIN anchor batches"
+    },
+    "huber_delta": {
+      "run_mode": "full",
+      "value_mode": "absolute",
+      "values": [
+        0.25,
+        0.5,
+        "base",
+        2.0,
+        4.0
+      ],
+      "label": "Normal-loss Huber delta"
+    },
+    "lr": {
+      "run_mode": "full",
+      "value_mode": "multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Global learning rate"
+    },
+    "weight_decay": {
+      "run_mode": "full",
+      "value_mode": "multiplier",
+      "values": [
+        0.0,
+        0.25,
+        1.0,
+        4.0,
+        10.0
+      ],
+      "label": "Backbone weight decay"
+    },
+    "max_grad_norm": {
+      "run_mode": "full",
+      "value_mode": "multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Gradient clipping norm"
+    },
+    "calibration_max_batches": {
+      "run_mode": "inference",
+      "value_mode": "int_multiplier",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Score-calibration batches"
+    }
+  },
+  "inference": {
+    "conformal_alpha_default": {
+      "run_mode": "inference",
+      "value_mode": "absolute",
+      "values": [
+        0.005,
+        0.01,
+        "base",
+        0.05,
+        0.1
+      ],
+      "label": "Conformal alpha"
+    },
+    "point_aggregation_edge_floor": {
+      "run_mode": "inference",
+      "value_mode": "absolute",
+      "values": [
+        0.0,
+        0.025,
+        "base",
+        0.1,
+        0.2
+      ],
+      "label": "Point aggregation edge floor"
+    }
+  },
+  "coupled": {
+    "synthetic_difficulty_scale": {
+      "run_mode": "stage_b",
+      "kind": "scale_keys",
+      "keys": [
+        "operator_boundary_delta_min",
+        "operator_boundary_delta_max",
+        "bandit_target_gap",
+        "bandit_target_scale"
+      ],
+      "values": [
+        0.6,
+        0.8,
+        1.0,
+        1.2,
+        1.5
+      ],
+      "label": "Coupled synthetic relation-difficulty scale"
+    },
+    "topology_reference_effective_windows": {
+      "run_mode": "stage_b",
+      "kind": "topology_effective_windows",
+      "values": [
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "label": "Effective topology reference windows"
+    }
+  },
+  "interactions": {
+    "loss_weights": {
+      "run_mode": "stage_b",
+      "parameters": [
+        "lambda_boundary",
+        "lambda_rank"
+      ],
+      "value_modes": [
+        "multiplier",
+        "multiplier"
+      ],
+      "values": [
+        [
+          0.5,
+          1.0,
+          2.0
+        ],
+        [
+          0.5,
+          1.0,
+          2.0
+        ]
+      ],
+      "label": "Boundary x Rank"
+    },
+    "rank_margin_temperature": {
+      "run_mode": "stage_b",
+      "parameters": [
+        "rank_margin",
+        "rank_temperature"
+      ],
+      "value_modes": [
+        "multiplier",
+        "multiplier"
+      ],
+      "values": [
+        [
+          0.5,
+          1.0,
+          1.5
+        ],
+        [
+          0.5,
+          1.0,
+          1.75
+        ]
+      ],
+      "label": "Rank margin x temperature"
+    },
+    "entity_scale_adapter_lr": {
+      "run_mode": "stage_b",
+      "parameters": [
+        "entity_hg_modulation_scale",
+        "stage_b_hg_adapter_lr_ratio"
+      ],
+      "value_modes": [
+        "multiplier",
+        "multiplier"
+      ],
+      "values": [
+        [
+          0.5,
+          1.0,
+          1.5
+        ],
+        [
+          0.5,
+          1.0,
+          1.5
+        ]
+      ],
+      "label": "Entity modulation scale x HG-adapter LR"
+    },
+    "temporal_hg": {
+      "run_mode": "full",
+      "parameters": [
+        "temporal_hg_topk",
+        "temporal_kernel_temperature"
+      ],
+      "value_modes": [
+        "absolute",
+        "absolute_with_base"
+      ],
+      "values": [
+        [
+          5,
+          7,
+          9
+        ],
+        [
+          0.25,
+          "base",
+          0.5
+        ]
+      ],
+      "label": "Temporal top-k x temperature"
+    }
+  },
+  "excluded": {
+    "lambda_normal": "Fixed to 1.0 as the reference loss scale; sensitivity is expressed through lambda_boundary/lambda_rank ratios.",
+    "hypergraph_diffusion_steps": "Current final prediction/relation scoring consumes HG transition matrices before the diffusion embedding, so this parameter is not on the effective final-score path.",
+    "channel_token_dim": "Current channel diffusion embedding is not consumed by the final prediction/relation scoring path; a flat sweep would be misleading robustness evidence.",
+    "operator_sampling_ids": "Covered by operator leave-one-out/prior ablations rather than continuous sensitivity; changing the list changes the discrete intervention distribution.",
+    "bandit_ridge": "Not a primary mechanism parameter; keep fixed unless a dedicated linear-UCB numerical-conditioning study is required.",
+    "bandit_normal_drift_scale": "Kept fixed to avoid conflating operator difficulty with the normal-drift penalty; synthetic_difficulty_scale is the cleaner coupled test."
+  }
+}
