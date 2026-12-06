@@ -291,7 +291,7 @@ B. Mean normal and anomaly scores.
   </tbody>
 </table>
 
-Table 5. Computational Cost of REFINE, CATS, and MSHTrans.
+Table 5. Computational Cost of REFINE, CATS, and MSHTrans
 
 <table>
   <thead>
@@ -357,8 +357,8 @@ Table 5. Computational Cost of REFINE, CATS, and MSHTrans.
     <tr>
       <td>CATS</td>
       <td align="right">15,650,480</td><td align="right">59.702</td>
-      <td align="right">-</td><td align="right">-</td>
-      <td align="right">-</td><td align="right">-</td>
+      <td align="right">1.569</td><td align="right">1.596</td>
+      <td align="right">70.306</td><td align="right">1.043</td>
     </tr>
     <tr>
       <td>MSHTrans</td>
