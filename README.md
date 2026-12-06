@@ -48,4 +48,48 @@ Table 1. Frozen and Dynamic Hypergraphs vs Fixed Graphs
   </tbody>
 </table>
 
-Bold indicates the best result and underlining indicates the second-best result in each column. Tied scores share the same rank.
+Table 2. Query-Induced Operator Drift
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Dataset</th>
+      <th colspan="2" align="center">Temporal drift (D<sub>T</sub>)</th>
+      <th colspan="2" align="center">Cross-variable drift (D<sub>C</sub>)</th>
+      <th colspan="2" align="center">Dynamic drift (entity macro-average)</th>
+    </tr>
+    <tr>
+      <th>Frozen ↓</th><th>Dynamic ↓</th>
+      <th>Frozen ↓</th><th>Dynamic ↓</th>
+      <th>D<sub>T</sub> ↓</th><th>D<sub>C</sub> ↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SMD</td>
+      <td align="right">0.000%</td><td align="right">12.700%</td>
+      <td align="right">0.000%</td><td align="right">4.608%</td>
+      <td align="right">12.360%</td><td align="right">4.608%</td>
+    </tr>
+    <tr>
+      <td>MSL</td>
+      <td align="right">0.000%</td><td align="right">6.267%</td>
+      <td align="right">0.000%</td><td align="right">0.586%</td>
+      <td align="right">6.583%</td><td align="right">0.598%</td>
+    </tr>
+    <tr>
+      <td>PSM</td>
+      <td align="right">0.000%</td><td align="right">11.680%</td>
+      <td align="right">0.000%</td><td align="right">5.290%</td>
+      <td align="right">11.680%</td><td align="right">5.290%</td>
+    </tr>
+    <tr>
+      <td>SMAP</td>
+      <td align="right">0.000%</td><td align="right">5.011%</td>
+      <td align="right">0.000%</td><td align="right">1.236%</td>
+      <td align="right">4.919%</td><td align="right">1.141%</td>
+    </tr>
+  </tbody>
+</table>
+
+D<sub>T</sub> and D<sub>C</sub> denote relative drift in the temporal and cross-variable propagation operators. ↓ indicates that lower values correspond to more stable operators. Supplementary results are averaged over windows unless marked as entity macro-averages. A dash indicates an unreported value.
