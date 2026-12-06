@@ -92,4 +92,88 @@ Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote re
   </tbody>
 </table>
 
+Table 4. Detection Performance Under Training-Set Contamination. Bold entries reproduce the main-paper REFINE results at 0% contamination. All other entries come from the supplementary experiment. Changes attributable to contamination should be calculated using the 0% measurement from the same experimental run.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Contamination</th>
+      <th rowspan="2" align="left">Method</th>
+      <th colspan="2" align="center">SMD</th>
+      <th colspan="2" align="center">MSL</th>
+      <th colspan="2" align="center">PSM</th>
+      <th colspan="2" align="center">SMAP</th>
+    </tr>
+    <tr>
+      <th>VUS-ROC ↑</th><th>VUS-PR ↑</th>
+      <th>VUS-ROC ↑</th><th>VUS-PR ↑</th>
+      <th>VUS-ROC ↑</th><th>VUS-PR ↑</th>
+      <th>VUS-ROC ↑</th><th>VUS-PR ↑</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">0%</td>
+      <td>REFINE</td>
+      <td align="right"><strong>0.903</strong></td><td align="right"><strong>0.493</strong></td>
+      <td align="right"><strong>0.745</strong></td><td align="right"><strong>0.328</strong></td>
+      <td align="right"><strong>0.705</strong></td><td align="right"><strong>0.539</strong></td>
+      <td align="right"><strong>0.696</strong></td><td align="right"><strong>0.340</strong></td>
+    </tr>
+    <tr>
+      <td>Dynamic hypergraph</td>
+      <td align="right">0.875</td><td align="right">0.444</td>
+      <td align="right">0.718</td><td align="right">0.274</td>
+      <td align="right">0.663</td><td align="right">0.474</td>
+      <td align="right">0.721</td><td align="right">0.323</td>
+    </tr>
+    <tr>
+      <td rowspan="2">1%</td>
+      <td>REFINE</td>
+      <td align="right">0.897</td><td align="right">0.484</td>
+      <td align="right">0.742</td><td align="right">0.318</td>
+      <td align="right">0.683</td><td align="right">0.503</td>
+      <td align="right">0.692</td><td align="right">0.330</td>
+    </tr>
+    <tr>
+      <td>Dynamic hypergraph</td>
+      <td align="right">0.880</td><td align="right">0.446</td>
+      <td align="right">0.726</td><td align="right">0.265</td>
+      <td align="right">0.668</td><td align="right">0.473</td>
+      <td align="right">0.702</td><td align="right">0.308</td>
+    </tr>
+    <tr>
+      <td rowspan="2">5%</td>
+      <td>REFINE</td>
+      <td align="right">0.895</td><td align="right">0.474</td>
+      <td align="right">0.744</td><td align="right">0.297</td>
+      <td align="right">0.695</td><td align="right">0.512</td>
+      <td align="right">0.685</td><td align="right">0.309</td>
+    </tr>
+    <tr>
+      <td>Dynamic hypergraph</td>
+      <td align="right">0.867</td><td align="right">0.406</td>
+      <td align="right">0.726</td><td align="right">0.263</td>
+      <td align="right">0.674</td><td align="right">0.471</td>
+      <td align="right">0.697</td><td align="right">0.281</td>
+    </tr>
+    <tr>
+      <td rowspan="2">10%</td>
+      <td>REFINE</td>
+      <td align="right">0.893</td><td align="right">0.472</td>
+      <td align="right">0.704</td><td align="right">0.218</td>
+      <td align="right">0.694</td><td align="right">0.514</td>
+      <td align="right">0.673</td><td align="right">0.292</td>
+    </tr>
+    <tr>
+      <td>Dynamic hypergraph</td>
+      <td align="right">0.867</td><td align="right">0.404</td>
+      <td align="right">0.691</td><td align="right">0.211</td>
+      <td align="right">0.675</td><td align="right">0.474</td>
+      <td align="right">0.684</td><td align="right">0.243</td>
+    </tr>
+  </tbody>
+</table>
+
+
 
