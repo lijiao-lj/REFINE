@@ -48,8 +48,7 @@ Table 1. Frozen and Dynamic Hypergraphs vs Fixed Graphs
   </tbody>
 </table>
 
-Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote relative drift in the temporal and cross-variable propagation operators. ↓ indicates that lower values correspond to more stable operators. Supplementary results are averaged over windows unless marked as entity macro-averages. A dash indicates an unreported value.
-
+Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote relative drift in the temporal and cross-variable propagation operators. ↓ indicates that lower values correspond to more stable operators. 
 <table>
   <thead>
     <tr>
@@ -92,8 +91,7 @@ Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote re
   </tbody>
 </table>
 
-Table 4. Detection Performance Under Training-Set Contamination. Bold entries reproduce the main-paper REFINE results at 0% contamination. All other entries come from the supplementary experiment. Changes attributable to contamination should be calculated using the 0% measurement from the same experimental run.
-
+Table 3. Detection Performance Under Training-Set Contamination. 
 <table>
   <thead>
     <tr>
@@ -175,5 +173,218 @@ Table 4. Detection Performance Under Training-Set Contamination. Bold entries re
   </tbody>
 </table>
 
+Table 4. Paired Scoring With Frozen and Dynamic References Using the Same Checkpoint
 
+A. Score gaps and paired outcomes.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Dataset</th>
+      <th rowspan="2" align="right">Window pairs</th>
+      <th colspan="3" align="center">Window-average score gap</th>
+      <th align="center">Entity macro-average</th>
+      <th rowspan="2" align="right">Pairs favoring Frozen</th>
+    </tr>
+    <tr>
+      <th align="right">Frozen</th>
+      <th align="right">Dynamic</th>
+      <th align="right">Frozen − Dynamic</th>
+      <th align="right">Absolute gap difference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" align="left">SMD</th>
+      <td align="right">7,115</td>
+      <td align="right">0.065</td>
+      <td align="right">0.058</td>
+      <td align="right"><strong>+0.007</strong></td>
+      <td align="right">+0.007</td>
+      <td align="right">54.111%</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">MSL</th>
+      <td align="right">795</td>
+      <td align="right">19.477</td>
+      <td align="right">18.392</td>
+      <td align="right"><strong>+1.085</strong></td>
+      <td align="right">+6.014</td>
+      <td align="right">48.931%</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">PSM</th>
+      <td align="right">384</td>
+      <td align="right">0.003</td>
+      <td align="right">−0.001</td>
+      <td align="right"><strong>+0.003</strong></td>
+      <td align="right">+0.003</td>
+      <td align="right">61.719%</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">SMAP</th>
+      <td align="right">2,245</td>
+      <td align="right">87.138</td>
+      <td align="right">66.068</td>
+      <td align="right"><strong>+21.071</strong></td>
+      <td align="right">+46.556</td>
+      <td align="right">39.688%</td>
+    </tr>
+  </tbody>
+</table>
+
+B. Mean normal and anomaly scores.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Dataset</th>
+      <th colspan="3" align="center">Mean normal score</th>
+      <th colspan="3" align="center">Mean anomaly score</th>
+    </tr>
+    <tr>
+      <th align="right">Frozen</th>
+      <th align="right">Dynamic</th>
+      <th align="right">Difference<br>(Frozen − Dynamic)</th>
+      <th align="right">Frozen</th>
+      <th align="right">Dynamic</th>
+      <th align="right">Difference<br>(Frozen − Dynamic)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" align="left">SMD</th>
+      <td align="right">1.071</td>
+      <td align="right">1.023</td>
+      <td align="right">+0.047</td>
+      <td align="right">1.136</td>
+      <td align="right">1.081</td>
+      <td align="right">+0.055</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">MSL</th>
+      <td align="right">149.454</td>
+      <td align="right">193.968</td>
+      <td align="right">−44.515</td>
+      <td align="right">168.931</td>
+      <td align="right">212.361</td>
+      <td align="right">−43.430</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">PSM</th>
+      <td align="right">0.158</td>
+      <td align="right">0.143</td>
+      <td align="right">+0.015</td>
+      <td align="right">0.160</td>
+      <td align="right">0.142</td>
+      <td align="right">+0.018</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">SMAP</th>
+      <td align="right">78.753</td>
+      <td align="right">70.431</td>
+      <td align="right">+8.321</td>
+      <td align="right">165.891</td>
+      <td align="right">136.499</td>
+      <td align="right">+29.392</td>
+    </tr>
+  </tbody>
+</table>
+
+Table 5. Computational Cost of REFINE, CATS, and MSHTrans.
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Dataset</th>
+      <th rowspan="2" align="left">Model</th>
+      <th colspan="2" align="center">Model size per entity</th>
+      <th colspan="2" align="center">Inference latency (ms)</th>
+      <th colspan="2" align="center">GPU memory (MiB)</th>
+    </tr>
+    <tr>
+      <th>Parameters ↓</th><th>Storage (MiB) ↓</th>
+      <th>Median ↓</th><th>P95 ↓</th>
+      <th>Peak allocated ↓</th><th>Additional peak ↓</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3">SMD</td>
+      <td>REFINE</td>
+      <td align="right">108,779</td><td align="right">0.415</td>
+      <td align="right">2.429</td><td align="right">3.019</td>
+      <td align="right">35.512</td><td align="right">3.063</td>
+    </tr>
+    <tr>
+      <td>CATS</td>
+      <td align="right">246,930,368</td><td align="right">941.965</td>
+      <td align="right">3.106</td><td align="right">3.152</td>
+      <td align="right">952.330</td><td align="right">1.171</td>
+    </tr>
+    <tr>
+      <td>MSHTrans</td>
+      <td align="right">258,256</td><td align="right">0.985</td>
+      <td align="right">16.488</td><td align="right">18.355</td>
+      <td align="right">10.652</td><td align="right">1.428</td>
+    </tr>
+    <tr>
+      <td rowspan="3">MSL</td>
+      <td>REFINE</td>
+      <td align="right">108,779</td><td align="right">0.415</td>
+      <td align="right">2.410</td><td align="right">3.119</td>
+      <td align="right">36.410</td><td align="right">3.956</td>
+    </tr>
+    <tr>
+      <td>CATS</td>
+      <td align="right">246,931,456</td><td align="right">941.969</td>
+      <td align="right">3.118</td><td align="right">3.363</td>
+      <td align="right">952.340</td><td align="right">1.171</td>
+    </tr>
+    <tr>
+      <td>MSHTrans</td>
+      <td align="right">441,550</td><td align="right">1.684</td>
+      <td align="right">17.022</td><td align="right">18.340</td>
+      <td align="right">11.537</td><td align="right">1.602</td>
+    </tr>
+    <tr>
+      <td rowspan="3">PSM</td>
+      <td>REFINE</td>
+      <td align="right">108,779</td><td align="right">0.415</td>
+      <td align="right">2.679</td><td align="right">3.295</td>
+      <td align="right">34.813</td><td align="right">2.382</td>
+    </tr>
+    <tr>
+      <td>CATS</td>
+      <td align="right">15,650,480</td><td align="right">59.702</td>
+      <td align="right">-</td><td align="right">-</td>
+      <td align="right">-</td><td align="right">-</td>
+    </tr>
+    <tr>
+      <td>MSHTrans</td>
+      <td align="right">154,360</td><td align="right">0.589</td>
+      <td align="right">16.834</td><td align="right">19.224</td>
+      <td align="right">10.104</td><td align="right">1.294</td>
+    </tr>
+    <tr>
+      <td rowspan="3">SMAP</td>
+      <td>REFINE</td>
+      <td align="right">108,779</td><td align="right">0.415</td>
+      <td align="right">2.623</td><td align="right">3.992</td>
+      <td align="right">34.321</td><td align="right">1.869</td>
+    </tr>
+    <tr>
+      <td>CATS</td>
+      <td align="right">101,531,008</td><td align="right">387.310</td>
+      <td align="right">2.222</td><td align="right">2.576</td>
+      <td align="right">396.588</td><td align="right">1.109</td>
+    </tr>
+    <tr>
+      <td>MSHTrans</td>
+      <td align="right">150,328</td><td align="right">0.573</td>
+      <td align="right">16.654</td><td align="right">18.351</td>
+      <td align="right">9.958</td><td align="right">1.188</td>
+    </tr>
+  </tbody>
+</table>
 
