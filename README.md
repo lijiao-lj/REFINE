@@ -48,7 +48,7 @@ Table 1. Frozen and Dynamic Hypergraphs vs Fixed Graphs
   </tbody>
 </table>
 
-Table 2. Query-Induced Operator Drift
+Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote relative drift in the temporal and cross-variable propagation operators. ↓ indicates that lower values correspond to more stable operators. Supplementary results are averaged over windows unless marked as entity macro-averages. A dash indicates an unreported value.
 
 <table>
   <thead>
@@ -92,4 +92,4 @@ Table 2. Query-Induced Operator Drift
   </tbody>
 </table>
 
-D<sub>T</sub> and D<sub>C</sub> denote relative drift in the temporal and cross-variable propagation operators. ↓ indicates that lower values correspond to more stable operators. Supplementary results are averaged over windows unless marked as entity macro-averages. A dash indicates an unreported value.
+
