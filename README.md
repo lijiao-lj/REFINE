@@ -68,7 +68,7 @@ Table 2. Query-Induced Operator Drift. D<sub>T</sub> and D<sub>C</sub> denote re
       <td>SMD</td>
       <td align="right">0.000%</td><td align="right">12.700%</td>
       <td align="right">0.000%</td><td align="right">4.608%</td>
-      <td align="right">12.360%</td><td align="right">4.608%</td>
+      <td align="right">12.7000%</td><td align="right">4.608%</td>
     </tr>
     <tr>
       <td>MSL</td>
